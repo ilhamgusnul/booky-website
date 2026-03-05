@@ -1,0 +1,168 @@
+/* ================================
+   TYPOGRAPHY SYSTEM
+   Font: Quicksand
+   ================================ */
+
+/* 1. Design Tokens */
+:root {
+  /* Font Family */
+  --font-sans: "Quicksand", sans-serif;
+
+  /* ========================
+     DISPLAY SCALE
+     ======================== */
+
+  --display-3xl: 3.75rem;   /* 60px */
+  --display-2xl: 3rem;      /* 48px */
+  --display-xl: 2.5rem;     /* 40px */
+  --display-lg: 2.25rem;    /* 36px */
+  --display-md: 2rem;       /* 32px */
+  --display-sm: 1.75rem;    /* 28px */
+  --display-xs: 1.5rem;     /* 24px */
+
+  --leading-display-3xl: 4.5rem;
+  --leading-display-2xl: 3.75rem;
+  --leading-display-xl: 3rem;
+  --leading-display-lg: 2.75rem;
+  --leading-display-md: 2.5rem;
+  --leading-display-sm: 2.375rem;
+  --leading-display-xs: 2.25rem;
+
+  /* ========================
+     TEXT SCALE
+     ======================== */
+
+  --text-xl: 1.25rem;  /* 20px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-md: 1rem;     /* 16px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-xs: 0.75rem;  /* 12px */
+
+  --leading-text-xl: 2.125rem;
+  --leading-text-lg: 2rem;
+  --leading-text-md: 1.875rem;
+  --leading-text-sm: 1.75rem;
+  --leading-text-xs: 1.5rem;
+
+  /* Letter Spacing */
+  --tracking-display: -0.02em;
+}
+
+/* 2. Base Typography */
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-size: var(--text-md);
+  line-height: var(--leading-text-md);
+  font-weight: 400;
+}
+
+/* 3. Heading Defaults */
+
+h1 {
+  font-size: var(--display-3xl);
+  line-height: var(--leading-display-3xl);
+  letter-spacing: var(--tracking-display);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--display-2xl);
+  line-height: var(--leading-display-2xl);
+  letter-spacing: var(--tracking-display);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--display-xl);
+  line-height: var(--leading-display-xl);
+  letter-spacing: var(--tracking-display);
+  font-weight: 600;
+}
+
+h4 {
+  font-size: var(--display-lg);
+  line-height: var(--leading-display-lg);
+  font-weight: 600;
+}
+
+h5 {
+  font-size: var(--display-md);
+  line-height: var(--leading-display-md);
+  font-weight: 600;
+}
+
+h6 {
+  font-size: var(--display-sm);
+  line-height: var(--leading-display-sm);
+  font-weight: 500;
+}
+
+/* 4. Utility Classes (Optional, but recommended) */
+
+.text-display-3xl {
+  font-size: var(--display-3xl);
+  line-height: var(--leading-display-3xl);
+}
+
+.text-display-2xl {
+  font-size: var(--display-2xl);
+  line-height: var(--leading-display-2xl);
+  letter-spacing: var(--tracking-display);
+}
+
+.text-display-xl {
+  font-size: var(--display-xl);
+  line-height: var(--leading-display-xl);
+  letter-spacing: var(--tracking-display);
+}
+
+.text-display-lg {
+  font-size: var(--display-lg);
+  line-height: var(--leading-display-lg);
+  letter-spacing: var(--tracking-display);
+}
+
+.text-display-md {
+  font-size: var(--display-md);
+  line-height: var(--leading-display-md);
+}
+
+.text-display-sm {
+  font-size: var(--display-sm);
+  line-height: var(--leading-display-sm);
+}
+
+.text-display-xs {
+  font-size: var(--display-xs);
+  line-height: var(--leading-display-xs);
+}
+
+.text-xl {
+  font-size: var(--text-xl);
+  line-height: var(--leading-text-xl);
+}
+
+.text-lg {
+  font-size: var(--text-lg);
+  line-height: var(--leading-text-lg);
+}
+
+.text-md {
+  font-size: var(--text-md);
+  line-height: var(--leading-text-md);
+}
+
+.text-sm {
+  font-size: var(--text-sm);
+  line-height: var(--leading-text-sm);
+}
+
+.text-xs {
+  font-size: var(--text-xs);
+  line-height: var(--leading-text-xs);
+}

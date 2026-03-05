@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./typography.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ================================
+   DESIGN SYSTEM — Color Tokens
+   Mapped from DESIGN_SYSTEM.md
+   ================================
+
+   Neutral Scale:
+   25: #FDFDFD  |  50: #FAFAFA  | 100: #F5F5F5
+   200: #E9EAEB | 300: #D5D7DA | 400: #A4A7AE
+   500: #717680 | 600: #535862  | 700: #414651
+   800: #252B37 | 900: #181D27  | 950: #0A0D12
+
+   Primary Scale:
+   100: #F6F9FE | 200: #D2E3FF | 300: #1C65DA
+
+   Accent Scale:
+   red: #D9206E | green: #079455 | yellow: #FDB022
+   ================================ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Brand Colors */
+  --color-brand-neutral-25: var(--brand-neutral-25);
+  --color-brand-neutral-50: var(--brand-neutral-50);
+  --color-brand-neutral-100: var(--brand-neutral-100);
+  --color-brand-neutral-200: var(--brand-neutral-200);
+  --color-brand-neutral-300: var(--brand-neutral-300);
+  --color-brand-neutral-400: var(--brand-neutral-400);
+  --color-brand-neutral-500: var(--brand-neutral-500);
+  --color-brand-neutral-600: var(--brand-neutral-600);
+  --color-brand-neutral-700: var(--brand-neutral-700);
+  --color-brand-neutral-800: var(--brand-neutral-800);
+  --color-brand-neutral-900: var(--brand-neutral-900);
+  --color-brand-neutral-950: var(--brand-neutral-950);
+
+  --color-brand-primary-100: var(--brand-primary-100);
+  --color-brand-primary-200: var(--brand-primary-200);
+  --color-brand-primary-300: var(--brand-primary-300);
+
+  --color-brand-accent-red: var(--brand-accent-red);
+  --color-brand-accent-green: var(--brand-accent-green);
+  --color-brand-accent-yellow: var(--brand-accent-yellow);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Semantic Colors — Light Mode */
+  --background: #FFFFFF;
+  --foreground: #181D27;
+
+  --card: #FFFFFF;
+  --card-foreground: #181D27;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #181D27;
+
+  --primary: #1C65DA;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #F5F5F5;
+  --secondary-foreground: #252B37;
+
+  --muted: #FAFAFA;
+  --muted-foreground: #717680;
+
+  --accent: #F6F9FE;
+  --accent-foreground: #1C65DA;
+
+  --destructive: #D9206E;
+
+  --border: #E9EAEB;
+  --input: #E9EAEB;
+  --ring: #D2E3FF;
+
+  --chart-1: #1C65DA;
+  --chart-2: #079455;
+  --chart-3: #FDB022;
+  --chart-4: #D9206E;
+  --chart-5: #717680;
+
+  --sidebar: #FAFAFA;
+  --sidebar-foreground: #181D27;
+  --sidebar-primary: #1C65DA;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F6F9FE;
+  --sidebar-accent-foreground: #1C65DA;
+  --sidebar-border: #E9EAEB;
+  --sidebar-ring: #D2E3FF;
+
+  /* Raw Neutral Scale */
+  --brand-neutral-25: #FDFDFD;
+  --brand-neutral-50: #FAFAFA;
+  --brand-neutral-100: #F5F5F5;
+  --brand-neutral-200: #E9EAEB;
+  --brand-neutral-300: #D5D7DA;
+  --brand-neutral-400: #A4A7AE;
+  --brand-neutral-500: #717680;
+  --brand-neutral-600: #535862;
+  --brand-neutral-700: #414651;
+  --brand-neutral-800: #252B37;
+  --brand-neutral-900: #181D27;
+  --brand-neutral-950: #0A0D12;
+
+  /* Raw Primary Scale */
+  --brand-primary-100: #F6F9FE;
+  --brand-primary-200: #D2E3FF;
+  --brand-primary-300: #1C65DA;
+
+  /* Raw Accent Scale */
+  --brand-accent-red: #D9206E;
+  --brand-accent-green: #079455;
+  --brand-accent-yellow: #FDB022;
+}
+
+.dark {
+  --background: #0A0D12;
+  --foreground: #FAFAFA;
+
+  --card: #181D27;
+  --card-foreground: #FAFAFA;
+
+  --popover: #181D27;
+  --popover-foreground: #FAFAFA;
+
+  --primary: #D2E3FF;
+  --primary-foreground: #0A0D12;
+
+  --secondary: #252B37;
+  --secondary-foreground: #FAFAFA;
+
+  --muted: #252B37;
+  --muted-foreground: #A4A7AE;
+
+  --accent: #252B37;
+  --accent-foreground: #D2E3FF;
+
+  --destructive: #D9206E;
+
+  --border: #414651;
+  --input: #414651;
+  --ring: #1C65DA;
+
+  --chart-1: #D2E3FF;
+  --chart-2: #079455;
+  --chart-3: #FDB022;
+  --chart-4: #D9206E;
+  --chart-5: #A4A7AE;
+
+  --sidebar: #181D27;
+  --sidebar-foreground: #FAFAFA;
+  --sidebar-primary: #D2E3FF;
+  --sidebar-primary-foreground: #0A0D12;
+  --sidebar-accent: #252B37;
+  --sidebar-accent-foreground: #D2E3FF;
+  --sidebar-border: #414651;
+  --sidebar-ring: #1C65DA;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
